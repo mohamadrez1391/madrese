@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود به سامانه سمپاد | انتخاب نقش کاربری</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      background: linear-gradient(135deg, var(--color-bg-hero), var(--color-bg-light));
+    }
+    .login-card {
+      background: #fff;
+      width: 100%;
+      max-width: 580px;
+      border-radius: var(--radius-xl);
+      padding: 3rem;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid rgba(131, 204, 210, 0.3);
+    }
+    [data-theme="dark"] .login-card {
+      background: #112933;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+    .role-opt-btn {
+      padding: 0.85rem 0.5rem;
+      border: 2px solid var(--color-btn-secondary);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--color-primary-dark);
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .role-opt-btn.active {
+      background: var(--color-primary-dark);
+      color: #fff;
+      border-color: var(--color-primary-dark);
+      box-shadow: 0 4px 12px rgba(31, 78, 95, 0.35);
+    }
+    @media (max-width: 600px) {
+      .role-grid { grid-template-columns: repeat(2, 1fr); }
+      .login-card { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- هدر ساده -->
+  <header class="main-header" style="position: absolute; width: 100%; top: 0; background: transparent; border: none;">
+    <div class="container navbar">
+      <a href="index.html" class="logo-area">
+        <div class="logo-icon">🌱</div>
+        <div class="logo-text">
+          <h1>مدرسه ایرانیان سمپاد</h1>
+          <span>بازگشت به صفحه اصلی</span>
+        </div>
+      </a>
+      <button class="icon-btn theme-toggle-btn" onclick="toggleTheme()" title="تغییر تم">🌙</button>
+    </div>
+  </header>
+
+  <div class="login-container">
+    <div class="login-card">
+      <div style="text-align: center; margin-bottom: 2.5rem;">
+        <div style="font-size: 3.5rem; margin-bottom: 0.5rem;">🔐</div>
+        <h2 style="font-size: 1.8rem; color: var(--color-primary-dark); font-weight: 800; margin-bottom: 0.5rem;">ورود به داشبورد اختصاصی سمپاد</h2>
+        <p style="color: var(--color-text-muted); font-size: 0.95rem;">جهت تست و بررسی قابلیت‌های سیستم، لطفاً نقش کاربری مورد نظر خود را با یک کلیک انتخاب نمایید:</p>
+      </div>
+
+      <div class="role-grid" id="login-roles-box">
+        <button type="button" class="role-opt-btn" data-role="ADMIN">👨‍💼 مدیر کل مدرسه</button>
+        <button type="button" class="role-opt-btn" data-role="VICE_PRINCIPAL">👩‍🏫 معاونت آموزشی</button>
+        <button type="button" class="role-opt-btn" data-role="TEACHER">👨‍🏫 دبیر و استاد</button>
+        <button type="button" class="role-opt-btn active" data-role="STUDENT">👦 دانش‌آموز</button>
+        <button type="button" class="role-opt-btn" data-role="PARENT">👨‍👧‍👦 والدین دانش‌آموز</button>
+        <button type="button" class="role-opt-btn" data-role="SUPPORT">👩‍💻 پشتیبان و آی‌تی</button>
+      </div>
+
+      <form id="auth-login-form">
+        <div class="form-group">
+          <label class="form-label">نام کاربری، شماره دانش‌آموزی یا کد پرسنلی:</label>
+          <input type="text" id="username-field" class="form-control" value="40310125" required>
+        </div>
+        <div class="form-group" style="position: relative;">
+          <label class="form-label">رمز عبور عبور از سامانه:</label>
+          <input type="password" id="password-field" class="form-control" value="••••••••" required>
+          <span style="position: absolute; left: 1rem; top: 38px; cursor: pointer; color: var(--color-text-muted);" onclick="const f=document.getElementById('password-field'); f.type=f.type==='password'?'text':'password';">👁️</span>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin: 1.5rem 0 2rem; font-size: 0.88rem;">
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--color-text-main); font-weight: 600;">
+            <input type="checkbox" checked style="accent-color: var(--color-link); width: 18px; height: 18px;"> مرا در این دستگاه به خاطر بسپار
+          </label>
+          <a href="#" style="color: var(--color-link); font-weight: 800;" onclick="showToast('لینک بازیابی کلمه عبور به ایمیل و پیامک شما ارسال شد.', 'info'); return false;">فراموشی رمز عبور؟</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.15rem; padding: 1.1rem; box-shadow: 0 6px 18px rgba(245, 226, 158, 0.4);">
+          🚀 ورود مستقیم به داشبورد اختصاصی
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/mock_data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/public.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const btns = document.querySelectorAll(".role-opt-btn");
+      btns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          btns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          
+          const role = btn.getAttribute("data-role");
+          const user = SAMPAD_DB.users.find(u => u.role === role) || SAMPAD_DB.users[4];
+          document.getElementById("username-field").value = user.username || user.studentCode || "admin";
+          document.getElementById("password-field").value = "••••••••";
+        });
+      });
+
+      const form = document.getElementById("auth-login-form");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const activeBtn = document.querySelector(".role-opt-btn.active");
+          const role = activeBtn ? activeBtn.getAttribute("data-role") : "STUDENT";
+          AUTH_SYSTEM.loginAsRole(role, true);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

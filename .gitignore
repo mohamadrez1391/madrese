@@ -1,0 +1,29 @@
+# Environment files with secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Django
+db.sqlite3
+*.db
+staticfiles/
+media/
+
+# Logs
+*.log
+
+# Node (if used)
+node_modules/
+
+# IDE / OS
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد معاونت آموزشی | مدرسه ایرانیان سمپاد</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    
+    <!-- سایدبار ثابت -->
+    <aside class="sidebar">
+      <a href="../index.html" class="sidebar-header">
+        <div style="width: 42px; height: 42px; background: linear-gradient(135deg, var(--color-link), var(--color-primary-dark)); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.4rem; font-weight: 800;">🌱</div>
+        <div>
+          <h4 style="font-size: 1.15rem; color: var(--color-primary-dark); font-weight: 800;">سامانه سمپاد</h4>
+          <span style="font-size: 0.75rem; color: var(--color-text-muted);">پنل معاونت آموزشی</span>
+        </div>
+      </a>
+
+      <div class="sidebar-menu">
+        <div class="menu-section-label">منوی معاونت آموزشی</div>
+        <ul class="sidebar-nav">
+          <li><a href="vice_principal.html" class="sidebar-link active"><span class="icon">✅</span> <span>صف تایید نمرات دبیران</span></a></li>
+          <li><a href="vice_principal.html#attendance-section" class="sidebar-link"><span class="icon">📅</span> <span>نظارت بر حضور و غیاب</span></a></li>
+          <li><a href="vice_principal.html#timetable-section" class="sidebar-link"><span class="icon">🗓️</span> <span>مدیریت برنامه هفتگی و امتحانی</span></a></li>
+          <li><a href="messenger.html" class="sidebar-link"><span class="icon">💬</span> <span>پیام‌رسان داخلی سمپاد</span></a></li>
+          <li><a href="vice_principal.html#reports-section" class="sidebar-link"><span class="icon">📈</span> <span>گزارش‌های عملکرد تحصیلی</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-widget">
+          <div class="user-avatar dash-user-avatar">👩‍🏫</div>
+          <div class="user-info">
+            <h5 class="dash-user-name">دکتر زهرا محبی</h5>
+            <span class="dash-user-role">معاونت آموزشی</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- محتوای اصلی -->
+    <main class="dashboard-main">
+      
+      <nav class="top-navbar">
+        <div class="top-title">
+          <h3>میز کار معاونت آموزشی و تحصیلی</h3>
+          <span>بررسی، تایید و نظارت بر فعالیت‌های آموزشی دبیران و دانش‌آموزان</span>
+        </div>
+
+        <!-- تست سریع نقش‌ها -->
+        <div class="role-test-box">
+          <label>🔄 سوئیچ نقش:</label>
+          <select id="dashboard-role-select">
+            <option value="ADMIN">👨‍💼 مدیر کل مدرسه</option>
+            <option value="VICE_PRINCIPAL" selected>👩‍🏫 معاونت آموزشی</option>
+            <option value="TEACHER">👨‍🏫 دبیر و استاد</option>
+            <option value="STUDENT">👦 دانش‌آموز (علی رضایی)</option>
+            <option value="PARENT">👨‍👧‍👦 اولیای دانش‌آموز</option>
+            <option value="SUPPORT">👩‍💻 پشتیبان و آی‌تی</option>
+          </select>
+        </div>
+
+        <div class="top-tools">
+          <button class="tool-btn" onclick="showNotificationsModal()" title="اعلان‌ها">🔔<span class="badge-dot"></span></button>
+          <button class="tool-btn theme-toggle-btn" onclick="toggleTheme()" title="تغییر تم">🌙</button>
+          <button class="btn btn-outline btn-sm" onclick="AUTH_SYSTEM.logout()">❌ خروج</button>
+        </div>
+      </nav>
+
+      <div class="dashboard-content-area">
+        <div class="role-badge-display">پروفایل فعال: معاونت آموزشی و پژوهشی (بررسی و تایید نهایی نمرات)</div>
+
+        <!-- کارت‌های آماری -->
+        <div class="dash-stats-grid">
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>نمرات در انتظار تایید شما</h4>
+              <h2 style="color: #9a7b0c;">۱ مورد</h2>
+            </div>
+            <div class="dash-stat-icon">⏳</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>نرخ حضور و غیاب امروز</h4>
+              <h2 style="color: var(--color-success);">۹۸.۴٪ حاضر</h2>
+            </div>
+            <div class="dash-stat-icon">📊</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>کلاس‌های در حال برگزاری</h4>
+              <h2>۴ کلاس فعال</h2>
+            </div>
+            <div class="dash-stat-icon">🏫</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>میانگین معدل کل دبیرستان</h4>
+              <h2 style="color: var(--color-success);">۱۹.۱۲</h2>
+            </div>
+            <div class="dash-stat-icon">🏆</div>
+          </div>
+        </div>
+
+        <!-- جدول تایید نمرات -->
+        <div class="table-wrapper">
+          <div class="table-title-bar">
+            <div>
+              <h4>صف بررسی و تایید نمرات دبیران (Grade Confirmation Queue)</h4>
+              <span style="font-size: 0.85rem; color: var(--color-text-muted);">نمرات پس از کلیک روی دکمه «تایید»، به‌صورت زنده در کارنامه دانش‌آموزان نهایی می‌شوند</span>
+            </div>
+            <span class="badge badge-warning">تایید نهایی جهت نمایش در کارنامه رسمی</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>دانش‌آموز و شماره دانش‌آموزی</th>
+                <th>نام درس و ماده آموزشی</th>
+                <th>نمره ثبت‌شده</th>
+                <th>نوع آزمون / ارزشیابی</th>
+                <th>دبیر مربوطه</th>
+                <th>وضعیت تایید معاونت</th>
+                <th>عملیات و اقدام</th>
+              </tr>
+            </thead>
+            <tbody id="vice-grades-tbody">
+              <!-- توسط admin_ctrl.js بارگذاری می‌شود -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- نظارت بر حضور و غیاب -->
+        <div class="table-wrapper" id="attendance-section">
+          <div class="table-title-bar">
+            <h4>گزارش زنده وضعیت حضور و غیاب و تاخیرها در کلاس‌های امروز</h4>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>تاریخ</th>
+                <th>نام دانش‌آموز</th>
+                <th>درس و کلاس</th>
+                <th>وضعیت حضور</th>
+                <th>ثبت‌کننده</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>۱۴۰۳/۰۴/۱۲</td>
+                <td><b>علی رضایی</b> (کلاس ۱۰۱)</td>
+                <td>ریاضیات گسسته</td>
+                <td><span class="badge badge-success">حاضر</span></td>
+                <td>استاد محمدی</td>
+              </tr>
+              <tr>
+                <td>۱۴۰۳/۰۴/۱۲</td>
+                <td><b>محمدجواد احمدی</b> (کلاس ۱۰۲)</td>
+                <td>شیمی عمومی</td>
+                <td><span class="badge badge-success">حاضر</span></td>
+                <td>دکتر اکبری</td>
+              </tr>
+              <tr>
+                <td>۱۴۰۳/۰۴/۱۲</td>
+                <td><b>امیرحسین کریمی</b> (کلاس ۱۰۱)</td>
+                <td>ریاضیات گسسته</td>
+                <td><span class="badge badge-warning">تاخیر ۱۰ دقیقه (موجه)</span></td>
+                <td>استاد محمدی</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/mock_data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard_core.js"></script>
+  <script src="../js/admin_ctrl.js"></script>
+</body>
+</html>

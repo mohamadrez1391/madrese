@@ -1,0 +1,300 @@
+/* ==========================================================================
+   مدرسه ایرانیان سمپاد - استایل‌های داشبورد چندنقشی (Modern Dashboard CSS)
+   ========================================================================== */
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--color-bg-light);
+}
+
+/* Fixed Sidebar */
+.sidebar {
+  width: 280px;
+  background: #fff;
+  border-left: 1px solid rgba(131, 204, 210, 0.25);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  z-index: 900;
+  transition: all var(--transition-normal);
+}
+[data-theme="dark"] .sidebar {
+  background: #0f242c;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(131, 204, 210, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+}
+.sidebar-header:hover {
+  opacity: 0.9;
+}
+
+.sidebar-menu {
+  padding: 1.5rem 1rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.menu-section-label {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-weight: 800;
+  margin: 1.25rem 0 0.5rem;
+  padding-right: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-nav {
+  list-style: none;
+}
+.sidebar-nav li {
+  margin-bottom: 0.4rem;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-md);
+  color: var(--color-text-main);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+  cursor: pointer;
+}
+.sidebar-link:hover, .sidebar-link.active {
+  background: var(--color-btn-secondary);
+  color: var(--color-primary-dark);
+}
+[data-theme="dark"] .sidebar-link:hover, [data-theme="dark"] .sidebar-link.active {
+  background: #1a3d4b;
+  color: #fff;
+}
+.sidebar-link .icon {
+  font-size: 1.3rem;
+  width: 24px;
+  text-align: center;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  padding: 1.25rem;
+  border-top: 1px solid rgba(131, 204, 210, 0.2);
+  background: rgba(131, 204, 210, 0.05);
+}
+.user-profile-widget {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.user-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-primary-dark);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-sm);
+}
+.user-info h5 {
+  font-size: 0.95rem;
+  color: var(--color-primary-dark);
+  font-weight: 800;
+}
+.user-info span {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* Main Dashboard Area */
+.dashboard-main {
+  flex: 1;
+  margin-right: 280px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.top-navbar {
+  height: 80px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(131, 204, 210, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 800;
+}
+[data-theme="dark"] .top-navbar {
+  background: rgba(15, 36, 44, 0.88);
+}
+.top-title h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+}
+.top-title span {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.top-tools {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.role-test-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--color-bg-light);
+  padding: 0.45rem 1.1rem;
+  border-radius: 20px;
+  border: 1px solid rgba(131, 204, 210, 0.4);
+}
+.role-test-box label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+}
+.role-test-box select {
+  background: transparent;
+  border: none;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+  font-size: 0.9rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.tool-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--color-bg-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: var(--color-primary-dark);
+  position: relative;
+  cursor: pointer;
+  border: 1px solid rgba(131, 204, 210, 0.3);
+  transition: all var(--transition-fast);
+}
+.tool-btn:hover {
+  background: var(--color-btn-secondary);
+  transform: scale(1.05);
+}
+.badge-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 10px;
+  height: 10px;
+  background: var(--color-alert-pink);
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+.dashboard-content-area {
+  padding: 2.5rem;
+  flex: 1;
+}
+
+.role-badge-display {
+  display: inline-block;
+  padding: 0.4rem 1.2rem;
+  border-radius: 20px;
+  background: var(--color-btn-primary);
+  color: #1F4E5F;
+  font-weight: 800;
+  font-size: 0.85rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 8px rgba(245, 226, 158, 0.3);
+}
+
+/* Stats Widgets */
+.dash-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.75rem;
+  margin-bottom: 2.5rem;
+}
+.dash-stat-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(131, 204, 210, 0.25);
+  transition: all var(--transition-normal);
+}
+[data-theme="dark"] .dash-stat-card {
+  background: #112933;
+}
+.dash-stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+.dash-stat-info h4 {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+.dash-stat-info h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+}
+.dash-stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: var(--color-bg-card-1);
+  color: var(--color-primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+}
+
+/* Action Boxes inside dashboard */
+.dash-action-panel {
+  background: var(--color-bg-light);
+  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 2rem;
+  border: 1px dashed rgba(131, 204, 210, 0.6);
+}
+
+@media (max-width: 1024px) {
+  .sidebar { transform: translateX(100%); }
+  .sidebar.open { transform: translateX(0); }
+  .dashboard-main { margin-right: 0; }
+  .top-navbar { padding: 0 1.5rem; }
+  .dashboard-content-area { padding: 1.5rem; }
+}

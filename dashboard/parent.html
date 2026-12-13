@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد اولیای دانش‌آموز | مدرسه ایرانیان سمپاد</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    
+    <!-- سایدبار ثابت -->
+    <aside class="sidebar">
+      <a href="../index.html" class="sidebar-header">
+        <div style="width: 42px; height: 42px; background: linear-gradient(135deg, var(--color-link), var(--color-primary-dark)); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.4rem; font-weight: 800;">🌱</div>
+        <div>
+          <h4 style="font-size: 1.15rem; color: var(--color-primary-dark); font-weight: 800;">سامانه سمپاد</h4>
+          <span style="font-size: 0.75rem; color: var(--color-text-muted);">پنل اولیای محترم</span>
+        </div>
+      </a>
+
+      <div class="sidebar-menu">
+        <div class="menu-section-label">منوی نظارتی والدین</div>
+        <ul class="sidebar-nav">
+          <li><a href="parent.html" class="sidebar-link active"><span class="icon">👦</span> <span>وضعیت تحصیلی فرزند</span></a></li>
+          <li><a href="parent.html#grades-section" class="sidebar-link"><span class="icon">📑</span> <span>مشاهده نمرات و آزمون‌ها</span></a></li>
+          <li><a href="parent.html#attendance-section" class="sidebar-link"><span class="icon">📍</span> <span>گزارش حضور و غیاب فرزند</span></a></li>
+          <li><a href="messenger.html" class="sidebar-link"><span class="icon">💬</span> <span>ارتباط مستقیم با اساتید</span></a></li>
+          <li><a href="parent.html#meetings-section" class="sidebar-link"><span class="icon">🤝</span> <span>جلسات اولیا و مربیان</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-widget">
+          <div class="user-avatar dash-user-avatar">👨‍👧‍👦</div>
+          <div class="user-info">
+            <h5 class="dash-user-name">دکتر حسین رضایی</h5>
+            <span class="dash-user-role">ولی دانش‌آموز</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- محتوای اصلی -->
+    <main class="dashboard-main">
+      
+      <nav class="top-navbar">
+        <div class="top-title">
+          <h3>میز کار نظارتی اولیای محترم دانش‌آموز</h3>
+          <span>بررسی و رصد وضعیت تحصیلی، نمرات و انضباطی فرزند شما (علی رضایی)</span>
+        </div>
+
+        <!-- تست سریع نقش‌ها -->
+        <div class="role-test-box">
+          <label>🔄 سوئیچ نقش:</label>
+          <select id="dashboard-role-select">
+            <option value="ADMIN">👨‍💼 مدیر کل مدرسه</option>
+            <option value="VICE_PRINCIPAL">👩‍🏫 معاونت آموزشی</option>
+            <option value="TEACHER">👨‍🏫 دبیر و استاد</option>
+            <option value="STUDENT">👦 دانش‌آموز (علی رضایی)</option>
+            <option value="PARENT" selected>👨‍👧‍👦 اولیای دانش‌آموز</option>
+            <option value="SUPPORT">👩‍💻 پشتیبان و آی‌تی</option>
+          </select>
+        </div>
+
+        <div class="top-tools">
+          <button class="tool-btn" onclick="showNotificationsModal()" title="اعلان‌ها">🔔<span class="badge-dot"></span></button>
+          <button class="tool-btn theme-toggle-btn" onclick="toggleTheme()" title="تغییر تم">🌙</button>
+          <button class="btn btn-outline btn-sm" onclick="AUTH_SYSTEM.logout()">❌ خروج</button>
+        </div>
+      </nav>
+
+      <div class="dashboard-content-area">
+        <div class="role-badge-display">پروفایل فعال: ولی دانش‌آموز (علی رضایی - پایه دهم ریاضی - کلاس ۱۰۱)</div>
+
+        <!-- بنر نظارتی فرزند -->
+        <div style="background: linear-gradient(135deg, var(--color-primary-dark), #153340); border-radius: var(--radius-lg); padding: 2.5rem; margin-bottom: 2.5rem; color: #fff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; box-shadow: var(--shadow-md);">
+          <div>
+            <span class="badge badge-warning" style="margin-bottom: 0.75rem;">گزارش تحصیلی هفتگی</span>
+            <h3 style="font-size: 1.7rem; font-weight: 800; margin-bottom: 0.5rem; color: #fff;">فرزند شما: علی رضایی (شماره ۴۰۳۱۰۱۲۵)</h3>
+            <p style="color: rgba(255,255,255,0.85); font-size: 0.95rem;">عملکرد تحصیلی علی در ماه گذشته بسیار ممتاز بوده و در تمامی آزمون‌های مستمر نمرات کامل کسب کرده است.</p>
+          </div>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="messenger.html" class="btn btn-primary" style="padding: 0.85rem 1.75rem;">💬 ارسال پیام به دبیر راهنما</a>
+            <button class="btn" style="background: rgba(255,255,255,0.15); color: #fff;" onclick="showToast('گزارش نمودار پیشرفت تحصیلی فرزند شما در فرمت PDF دانلود شد.', 'success')">📊 دانلود نمودار پیشرفت</button>
+          </div>
+        </div>
+
+        <!-- کارت‌های آماری -->
+        <div class="dash-stats-grid">
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>معدل کل فرزند شما</h4>
+              <h2 style="color: var(--color-success);">۱۹.۵۸ از ۲۰</h2>
+            </div>
+            <div class="dash-stat-icon">🏆</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>وضعیت حضور در کلاس‌ها</h4>
+              <h2 style="color: var(--color-success);">۱۰۰٪ حاضر</h2>
+            </div>
+            <div class="dash-stat-icon">📍</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>تکالیف تحویل‌شده</h4>
+              <h2>۳ از ۳ تکلیف</h2>
+            </div>
+            <div class="dash-stat-icon">📚</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>جلسات اولیا و مربیان</h4>
+              <h2>پنج‌شنبه ساعت ۰۹:۰۰</h2>
+            </div>
+            <div class="dash-stat-icon">🤝</div>
+          </div>
+        </div>
+
+        <!-- نمرات فرزند -->
+        <div class="table-wrapper" id="grades-section">
+          <div class="table-title-bar">
+            <h4>گزارش نمرات اخیر و آزمون‌های ارزشیابی فرزند شما</h4>
+            <span class="badge badge-success">تایید‌شده توسط مدرسه</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>نام درس و ماده آموزشی</th>
+                <th>استاد مربوطه</th>
+                <th>نمره کسب‌شده</th>
+                <th>نوع آزمون</th>
+                <th>تاریخ ثبت</th>
+                <th>توضیحات و نظر دبیر</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>ریاضیات گسسته و جبر ۱</b></td>
+                <td>استاد محمدی</td>
+                <td><b style="color: var(--color-primary-dark); font-size: 1.15rem;">۱۹.۷۵</b> از ۲۰</td>
+                <td><span class="badge badge-info">پایان‌ترم</span></td>
+                <td>۱۴۰۳/۰۴/۱۰</td>
+                <td>عالی و تحسین‌برانگیز</td>
+              </tr>
+              <tr>
+                <td><b>فیزیک ۱ و آزمایشگاه</b></td>
+                <td>استاد محمدی</td>
+                <td><b style="color: var(--color-primary-dark); font-size: 1.15rem;">۲۰.۰۰</b> از ۲۰</td>
+                <td><span class="badge badge-info">میان‌ترم</span></td>
+                <td>۱۴۰۳/۰۴/۰۸</td>
+                <td>نمره کامل آزمایشگاه</td>
+              </tr>
+              <tr>
+                <td><b>شیمی ۱ عمومی</b></td>
+                <td>دکتر اکبری</td>
+                <td><b style="color: var(--color-primary-dark); font-size: 1.15rem;">۱۸.۵۰</b> از ۲۰</td>
+                <td><span class="badge badge-info">کلاسی</span></td>
+                <td>۱۴۰۳/۰۴/۰۵</td>
+                <td>خوب، نیازمند دقت در فرمول‌ها</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- گزارش حضور و غیاب -->
+        <div class="table-wrapper" id="attendance-section">
+          <div class="table-title-bar">
+            <h4>گزارش حضور و غیاب و ورود و خروج فرزند شما در هفته جاری</h4>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>روز هفته و تاریخ</th>
+                <th>نام کلاس و درس</th>
+                <th>وضعیت حضور</th>
+                <th>ساعت ورود ثبت‌شده</th>
+                <th>ثبت‌کننده حضور</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>چهارشنبه ۱۴۰۳/۰۴/۱۲</td>
+                <td>زبان انگلیسی پیشرفته</td>
+                <td><span class="badge badge-success">حاضر</span></td>
+                <td>۰۷:۴۲ صبح</td>
+                <td>دکتر راد</td>
+              </tr>
+              <tr>
+                <td>سه‌شنبه ۱۴۰۳/۰۴/۱۱</td>
+                <td>ادبیات فارسی</td>
+                <td><span class="badge badge-success">حاضر</span></td>
+                <td>۰۷:۴۰ صبح</td>
+                <td>استاد طاهری</td>
+              </tr>
+              <tr>
+                <td>دوشنبه ۱۴۰۳/۰۴/۱۰</td>
+                <td>کارگاه کامپیوتر</td>
+                <td><span class="badge badge-warning">تاخیر ۱۰ دقیقه (موجه)</span></td>
+                <td>۰۷:۵۵ صبح</td>
+                <td>مهندس کریمی</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/mock_data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard_core.js"></script>
+</body>
+</html>

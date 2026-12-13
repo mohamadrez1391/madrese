@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد مدیریت کل | مدرسه ایرانیان سمپاد</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    
+    <!-- سایدبار ثابت -->
+    <aside class="sidebar">
+      <a href="../index.html" class="sidebar-header">
+        <div style="width: 42px; height: 42px; background: linear-gradient(135deg, var(--color-link), var(--color-primary-dark)); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.4rem; font-weight: 800;">🌱</div>
+        <div>
+          <h4 style="font-size: 1.15rem; color: var(--color-primary-dark); font-weight: 800;">سامانه سمپاد</h4>
+          <span style="font-size: 0.75rem; color: var(--color-text-muted);">پنل مدیریت کل مدرسه</span>
+        </div>
+      </a>
+
+      <div class="sidebar-menu">
+        <div class="menu-section-label">منوی اصلی مدیریت</div>
+        <ul class="sidebar-nav">
+          <li><a href="admin.html" class="sidebar-link active"><span class="icon">📊</span> <span>آمار و نمای کلان</span></a></li>
+          <li><a href="admin.html#users-section" class="sidebar-link"><span class="icon">👥</span> <span>مدیریت کاربران و نقش‌ها</span></a></li>
+          <li><a href="admin.html#classes-section" class="sidebar-link"><span class="icon">🏫</span> <span>مدیریت کلاس‌ها و دروس</span></a></li>
+          <li><a href="admin.html#news-section" class="sidebar-link"><span class="icon">📰</span> <span>انتشار اخبار و اطلاعیه‌ها</span></a></li>
+          <li><a href="messenger.html" class="sidebar-link"><span class="icon">💬</span> <span>پیام‌رسان داخلی سمپاد</span></a></li>
+          <li><a href="admin.html#settings-section" class="sidebar-link"><span class="icon">⚙️</span> <span>تنظیمات کلان سامانه</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-widget">
+          <div class="user-avatar dash-user-avatar">👨‍💼</div>
+          <div class="user-info">
+            <h5 class="dash-user-name">مهندس علیرضا سمپادی</h5>
+            <span class="dash-user-role">مدیر کل مدرسه</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- محتوای اصلی -->
+    <main class="dashboard-main">
+      
+      <nav class="top-navbar">
+        <div class="top-title">
+          <h3>میز کار مدیریت کل مدرسه ایرانیان سمپاد</h3>
+          <span>دسترسی کامل سطح ادمین (Django Superuser & DRF Controller)</span>
+        </div>
+
+        <!-- تست سریع نقش‌ها -->
+        <div class="role-test-box">
+          <label>🔄 سوئیچ نقش:</label>
+          <select id="dashboard-role-select">
+            <option value="ADMIN" selected>👨‍💼 مدیر کل مدرسه</option>
+            <option value="VICE_PRINCIPAL">👩‍🏫 معاونت آموزشی</option>
+            <option value="TEACHER">👨‍🏫 دبیر و استاد</option>
+            <option value="STUDENT">👦 دانش‌آموز (علی رضایی)</option>
+            <option value="PARENT">👨‍👧‍👦 اولیای دانش‌آموز</option>
+            <option value="SUPPORT">👩‍💻 پشتیبان و آی‌تی</option>
+          </select>
+        </div>
+
+        <div class="top-tools">
+          <button class="tool-btn" onclick="showNotificationsModal()" title="اعلان‌ها">🔔<span class="badge-dot"></span></button>
+          <button class="tool-btn theme-toggle-btn" onclick="toggleTheme()" title="تغییر تم">🌙</button>
+          <button class="btn btn-outline btn-sm" onclick="AUTH_SYSTEM.logout()">❌ خروج</button>
+        </div>
+      </nav>
+
+      <div class="dashboard-content-area">
+        <div class="role-badge-display">پروفایل فعال: مدیر کل مدرسه (بالاترین سطح دسترسی)</div>
+
+        <!-- کارت‌های آماری -->
+        <div class="dash-stats-grid">
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>کل کاربران ثبت‌شده</h4>
+              <h2>۱,۴۲۵ نفر</h2>
+            </div>
+            <div class="dash-stat-icon">👥</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>دانش‌آموزان مشغول به تحصیل</h4>
+              <h2>۱,۲۰۰ نفر</h2>
+            </div>
+            <div class="dash-stat-icon">🎓</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>اساتید و کادر مجرب</h4>
+              <h2>۹۴ نفر</h2>
+            </div>
+            <div class="dash-stat-icon">👨‍🏫</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>تیکت‌های باز پشتیبانی</h4>
+              <h2 style="color: #c9224a;">۵ مورد</h2>
+            </div>
+            <div class="dash-stat-icon">🎫</div>
+          </div>
+        </div>
+
+        <!-- جدول مدیریت کاربران -->
+        <div class="table-wrapper" id="users-section">
+          <div class="table-title-bar">
+            <div>
+              <h4>مدیریت کاربران و نقش‌های دسترسی (Django User Models & DRF UI)</h4>
+              <span style="font-size: 0.85rem; color: var(--color-text-muted);">نمایش کلیه کاربران با دسترسی‌های سطح ادمین</span>
+            </div>
+            <button class="btn btn-primary" onclick="showAddUserModalAction()">+ ایجاد کاربر جدید در دیتابیس</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>شناسه سیستمی</th>
+                <th>نام و نام خانوادگی</th>
+                <th>نقش و سمت کاربری</th>
+                <th>شماره تلفن همراه</th>
+                <th>وضعیت حساب</th>
+                <th>عملیات مدیریتی</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody">
+              <!-- توسط admin_ctrl.js بارگذاری می‌شود -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- پنل تنظیمات سریع -->
+        <div class="table-wrapper" id="settings-section">
+          <div class="table-title-bar">
+            <h4>پیکربندی سریع سامانه سمپاد (System Preferences)</h4>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+            <div class="dash-action-panel">
+              <h4 style="font-size: 1.1rem; color: var(--color-primary-dark); margin-bottom: 0.5rem; font-weight: 800;">🔄 بروزرسانی سرور Redis & Cache</h4>
+              <p style="font-size: 0.88rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">پاکسازی کش صفحات عمومی و بروزرسانی آمار زنده داشبوردها</p>
+              <button class="btn btn-secondary btn-sm" onclick="showToast('کش سرور Redis با موفقیت پاکسازی شد.', 'success')">اجرای Flush Cache</button>
+            </div>
+            <div class="dash-action-panel">
+              <h4 style="font-size: 1.1rem; color: var(--color-primary-dark); margin-bottom: 0.5rem; font-weight: 800;">📥 پشتیبان‌گیری از دیتابیس (Backup)</h4>
+              <p style="font-size: 0.88rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">تهیه فایل پشتیبان کامل از جداول PostgreSQL و فایل‌های مدیا</p>
+              <button class="btn btn-outline btn-sm" onclick="showToast('فایل بک‌آپ دیتابیس (SQL Dump) تولید و دانلود شد.', 'success')">دریافت فایل Backup</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/mock_data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard_core.js"></script>
+  <script src="../js/admin_ctrl.js"></script>
+</body>
+</html>

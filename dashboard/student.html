@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد دانش‌آموز | مدرسه ایرانیان سمپاد</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    
+    <!-- سایدبار ثابت -->
+    <aside class="sidebar">
+      <a href="../index.html" class="sidebar-header">
+        <div style="width: 42px; height: 42px; background: linear-gradient(135deg, var(--color-link), var(--color-primary-dark)); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.4rem; font-weight: 800;">🌱</div>
+        <div>
+          <h4 style="font-size: 1.15rem; color: var(--color-primary-dark); font-weight: 800;">سامانه سمپاد</h4>
+          <span style="font-size: 0.75rem; color: var(--color-text-muted);">پنل دانش‌آموزان</span>
+        </div>
+      </a>
+
+      <div class="sidebar-menu">
+        <div class="menu-section-label">منوی تحصیلی دانش‌آموز</div>
+        <ul class="sidebar-nav">
+          <li><a href="student.html" class="sidebar-link active"><span class="icon">🎓</span> <span>کارنامه تحصیلی و معدل کل</span></a></li>
+          <li><a href="student.html#timetable-section" class="sidebar-link"><span class="icon">🗓️</span> <span>برنامه هفتگی کلاس‌ها</span></a></li>
+          <li><a href="student.html#assignments-section" class="sidebar-link"><span class="icon">📚</span> <span>تکالیف و ارسال پروژه</span></a></li>
+          <li><a href="messenger.html" class="sidebar-link"><span class="icon">💬</span> <span>پیام‌رسان داخلی سمپاد</span></a></li>
+          <li><a href="student.html#downloads-section" class="sidebar-link"><span class="icon">📥</span> <span>دانلود جزوات و سوالات المپیاد</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-widget">
+          <div class="user-avatar dash-user-avatar">👦</div>
+          <div class="user-info">
+            <h5 class="dash-user-name">علی رضایی</h5>
+            <span class="dash-user-role">دانش‌آموز - پایه دهم</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- محتوای اصلی -->
+    <main class="dashboard-main">
+      
+      <nav class="top-navbar">
+        <div class="top-title">
+          <h3>میز کار تحصیلی دانش‌آموز (پایه دهم ریاضی - کلاس ۱۰۱)</h3>
+          <span>مشاهده کارنامه آنلاین، معدل، نمرات تاییدشده، برنامه هفتگی و تکالیف</span>
+        </div>
+
+        <!-- تست سریع نقش‌ها -->
+        <div class="role-test-box">
+          <label>🔄 سوئیچ نقش:</label>
+          <select id="dashboard-role-select">
+            <option value="ADMIN">👨‍💼 مدیر کل مدرسه</option>
+            <option value="VICE_PRINCIPAL">👩‍🏫 معاونت آموزشی</option>
+            <option value="TEACHER">👨‍🏫 دبیر و استاد</option>
+            <option value="STUDENT" selected>👦 دانش‌آموز (علی رضایی)</option>
+            <option value="PARENT">👨‍👧‍👦 اولیای دانش‌آموز</option>
+            <option value="SUPPORT">👩‍💻 پشتیبان و آی‌تی</option>
+          </select>
+        </div>
+
+        <div class="top-tools">
+          <button class="tool-btn" onclick="showNotificationsModal()" title="اعلان‌ها">🔔<span class="badge-dot"></span></button>
+          <button class="tool-btn theme-toggle-btn" onclick="toggleTheme()" title="تغییر تم">🌙</button>
+          <button class="btn btn-outline btn-sm" onclick="AUTH_SYSTEM.logout()">❌ خروج</button>
+        </div>
+      </nav>
+
+      <div class="dashboard-content-area">
+        <div class="role-badge-display">پروفایل فعال: دانش‌آموز (علی رضایی - شماره دانش‌آموزی: ۴۰۳۱۰۱۲۵)</div>
+
+        <!-- کارت‌های آماری -->
+        <div class="dash-stats-grid">
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>معدل کل نمرات تاییدشده</h4>
+              <h2 id="student-gpa-display" style="color: var(--color-success);">۱۹.۵۸ از ۲۰</h2>
+            </div>
+            <div class="dash-stat-icon">🎓</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>شماره دانش‌آموزی شما</h4>
+              <h2>۴۰۳۱۰۱۲۵</h2>
+            </div>
+            <div class="dash-stat-icon">🪪</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>وضعیت انضباطی و حضور</h4>
+              <h2 style="color: var(--color-success); font-size: 1.4rem;">عالی (بدون تاخیر)</h2>
+            </div>
+            <div class="dash-stat-icon">🌟</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>رتبه در کلاس ۱۰۱</h4>
+              <h2 style="color: var(--color-primary-dark);">رتبه ۲ از ۳۲ نفر</h2>
+            </div>
+            <div class="dash-stat-icon">🏆</div>
+          </div>
+        </div>
+
+        <!-- کارنامه آنلاین -->
+        <div class="table-wrapper">
+          <div class="table-title-bar">
+            <div>
+              <h4>کارنامه تحصیلی آنلاین و رسمی (ممهور به تایید معاونت)</h4>
+              <span style="font-size: 0.85rem; color: var(--color-text-muted);">نمایش نمراتی که توسط اساتید ثبت و توسط معاونت تحصیلی تایید نهایی شده‌اند</span>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="showToast('فایل رسمی کارنامه تحصیلی شما (PDF) تولید و دانلود شد.', 'success')">📥 دانلود کارنامه رسمی (PDF)</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>نام درس و ماده آموزشی</th>
+                <th>استاد تدریس‌کننده</th>
+                <th>نمره کسب‌شده</th>
+                <th>نوع آزمون / ارزشیابی</th>
+                <th>تاریخ ثبت</th>
+                <th>وضعیت نهایی</th>
+              </tr>
+            </thead>
+            <tbody id="student-report-tbody">
+              <!-- توسط student_ctrl.js بارگذاری می‌شود -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- برنامه هفتگی -->
+        <div class="table-wrapper" id="timetable-section">
+          <div class="table-title-bar">
+            <h4>برنامه هفتگی کلاس‌های حضوری و آزمایشگاه (کلاس ۱۰۱ ریاضی)</h4>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>روز هفته</th>
+                <th>ساعت برگزاری</th>
+                <th>نام درس</th>
+                <th>دبیر تدریس‌کننده</th>
+                <th>محل برگزاری</th>
+              </tr>
+            </thead>
+            <tbody id="student-timetable-tbody">
+              <!-- توسط student_ctrl.js بارگذاری می‌شود -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- تکالیف فعال -->
+        <div class="table-wrapper" id="assignments-section">
+          <div class="table-title-bar">
+            <h4>تکالیف، پروژه‌ها و کارگاه‌های علمی در حال انجام</h4>
+          </div>
+          <div id="student-assignments-list" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <!-- توسط student_ctrl.js بارگذاری می‌شود -->
+          </div>
+        </div>
+
+        <!-- دانلود جزوات -->
+        <div class="table-wrapper" id="downloads-section">
+          <div class="table-title-bar">
+            <h4>مرکز دانلود جزوات تخصصی، سوالات المپیاد و منابع کنکور</h4>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+            <div class="dash-action-panel">
+              <span class="badge badge-info" style="margin-bottom: 0.5rem;">فیزیک المپیاد</span>
+              <h4 style="font-size: 1.1rem; color: var(--color-primary-dark); margin-bottom: 0.5rem; font-weight: 800;">جزوه تکمیلی مکانیک تحلیلی و دینامیک</h4>
+              <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">مؤلف: استاد رضا محمدی | شامل ۳۰۰ مسئله حل‌شده المپیادهای مرحله اول و دوم</p>
+              <button class="btn btn-secondary btn-sm" onclick="showToast('فایل جزوه مکانیک تحلیلی (PDF - ۱۲ مگابایت) دانلود شد.', 'success')">📥 دانلود مستقیم فایل</button>
+            </div>
+            <div class="dash-action-panel">
+              <span class="badge badge-purple" style="margin-bottom: 0.5rem;">شیمی المپیاد</span>
+              <h4 style="font-size: 1.1rem; color: var(--color-primary-dark); margin-bottom: 0.5rem; font-weight: 800;">مجموعه سوالات طبقه‌بندی‌شده شیمی آلی</h4>
+              <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">مؤلف: دکتر مریم اکبری | ویژه دانش‌آموزان پایه‌های دهم و یازدهم سمپاد</p>
+              <button class="btn btn-secondary btn-sm" onclick="showToast('فایل سوالات شیمی آلی (PDF - ۸ مگابایت) دانلود شد.', 'success')">📥 دانلود مستقیم فایل</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/mock_data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard_core.js"></script>
+  <script src="../js/student_ctrl.js"></script>
+</body>
+</html>

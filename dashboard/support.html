@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد پشتیبانی و فناوری اطلاعات | مدرسه ایرانیان سمپاد</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    
+    <!-- سایدبار ثابت -->
+    <aside class="sidebar">
+      <a href="../index.html" class="sidebar-header">
+        <div style="width: 42px; height: 42px; background: linear-gradient(135deg, var(--color-link), var(--color-primary-dark)); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.4rem; font-weight: 800;">🌱</div>
+        <div>
+          <h4 style="font-size: 1.15rem; color: var(--color-primary-dark); font-weight: 800;">سامانه سمپاد</h4>
+          <span style="font-size: 0.75rem; color: var(--color-text-muted);">مرکز آی‌تی و پشتیبانی</span>
+        </div>
+      </a>
+
+      <div class="sidebar-menu">
+        <div class="menu-section-label">منوی کارشناس فنی</div>
+        <ul class="sidebar-nav">
+          <li><a href="support.html" class="sidebar-link active"><span class="icon">🎫</span> <span>مدیریت تیکت‌های پشتیبانی</span></a></li>
+          <li><a href="support.html#servers-section" class="sidebar-link"><span class="icon">🖥️</span> <span>وضعیت سرورها و دیتابیس</span></a></li>
+          <li><a href="messenger.html" class="sidebar-link"><span class="icon">💬</span> <span>چت پشتیبانی آنلاین</span></a></li>
+          <li><a href="support.html#logs-section" class="sidebar-link"><span class="icon">📜</span> <span>لاگ‌ها و خطاها (System Logs)</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-widget">
+          <div class="user-avatar dash-user-avatar">👩‍💻</div>
+          <div class="user-info">
+            <h5 class="dash-user-name">مهندس سارا کریمی</h5>
+            <span class="dash-user-role">کارشناس آی‌تی و سرور</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- محتوای اصلی -->
+    <main class="dashboard-main">
+      
+      <nav class="top-navbar">
+        <div class="top-title">
+          <h3>میز کار فناوری اطلاعات و پشتیبانی کاربران سمپاد</h3>
+          <span>بررسی درخواست‌های کاربران، مدیریت تیکت‌ها و نظارت بر پایداری سرورهای آموزشی</span>
+        </div>
+
+        <!-- تست سریع نقش‌ها -->
+        <div class="role-test-box">
+          <label>🔄 سوئیچ نقش:</label>
+          <select id="dashboard-role-select">
+            <option value="ADMIN">👨‍💼 مدیر کل مدرسه</option>
+            <option value="VICE_PRINCIPAL">👩‍🏫 معاونت آموزشی</option>
+            <option value="TEACHER">👨‍🏫 دبیر و استاد</option>
+            <option value="STUDENT">👦 دانش‌آموز (علی رضایی)</option>
+            <option value="PARENT">👨‍👧‍👦 اولیای دانش‌آموز</option>
+            <option value="SUPPORT" selected>👩‍💻 پشتیبان و آی‌تی</option>
+          </select>
+        </div>
+
+        <div class="top-tools">
+          <button class="tool-btn" onclick="showNotificationsModal()" title="اعلان‌ها">🔔<span class="badge-dot"></span></button>
+          <button class="tool-btn theme-toggle-btn" onclick="toggleTheme()" title="تغییر تم">🌙</button>
+          <button class="btn btn-outline btn-sm" onclick="AUTH_SYSTEM.logout()">❌ خروج</button>
+        </div>
+      </nav>
+
+      <div class="dashboard-content-area">
+        <div class="role-badge-display">پروفایل فعال: کارشناس فناوری اطلاعات و پشتیبانی فنی (پایداری سرور: ۹۹.۹٪)</div>
+
+        <!-- کارت‌های آماری -->
+        <div class="dash-stats-grid">
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>تیکت‌های در انتظار پاسخ</h4>
+              <h2 style="color: #9a7b0c;">۲ مورد</h2>
+            </div>
+            <div class="dash-stat-icon">🎫</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>وضعیت سرورهای محاسباتی</h4>
+              <h2 style="color: var(--color-success);">پایدار (۹۹.۹٪)</h2>
+            </div>
+            <div class="dash-stat-icon">🖥️</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>زمان پاسخگویی پشتیبانی</h4>
+              <h2 style="color: var(--color-success);">کمتر از ۱۰ دقیقه</h2>
+            </div>
+            <div class="dash-stat-icon">⚡</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>بار دیتابیس PostgreSQL</h4>
+              <h2>۱۲٪ از ظرفیت کل</h2>
+            </div>
+            <div class="dash-stat-icon">🗄️</div>
+          </div>
+        </div>
+
+        <!-- جدول تیکت‌ها -->
+        <div class="table-wrapper">
+          <div class="table-title-bar">
+            <div>
+              <h4>سامانه مدیریت تیکت‌ها و درخواست‌های کاربران مدرسه</h4>
+              <span style="font-size: 0.85rem; color: var(--color-text-muted);">با کلیک روی دکمه «پاسخ»، پاسخ خود را ارسال کرده و وضعیت تیکت را به پاسخ داده شده تغییر دهید</span>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="showToast('تیکت‌های جدید بررسی و بارگذاری شدند.', 'info')">🔄 بروزرسانی لیست</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>شماره تیکت</th>
+                <th>فرستنده درخواست</th>
+                <th>موضوع و شرح درخواست</th>
+                <th>بخش مربوطه</th>
+                <th>اولویت</th>
+                <th>وضعیت فعلی</th>
+                <th>عملیات پاسخگویی</th>
+              </tr>
+            </thead>
+            <tbody id="support-tickets-tbody">
+              <!-- توسط جاوااسکریپت بارگذاری می‌شود -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- وضعیت سرورها -->
+        <div class="table-wrapper" id="servers-section">
+          <div class="table-title-bar">
+            <h4>مانیتورینگ سرورها و زیرساخت فناوری اطلاعات (DevOps & Server Health)</h4>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+            <div class="dash-action-panel">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <span style="font-weight: 800; color: var(--color-primary-dark);">Web Server (Nginx + Gunicorn)</span>
+                <span class="badge badge-success">Online (200 OK)</span>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--color-text-muted);">آدرس آی‌پی سرور اصلی: 185.22.140.12 | آپتایم: ۴۵ روز بدون قطعی</p>
+            </div>
+            <div class="dash-action-panel">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <span style="font-weight: 800; color: var(--color-primary-dark);">Database (PostgreSQL 16)</span>
+                <span class="badge badge-success">Healthy (Port 5432)</span>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--color-text-muted);">تعداد کانکشن‌های فعال: ۱۴ اتصال | آخرین پشتیبان‌گیری: ساعت ۰۳:۰۰ بامداد امروز</p>
+            </div>
+            <div class="dash-action-panel">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <span style="font-weight: 800; color: var(--color-primary-dark);">Cache Server (Redis 7.0)</span>
+                <span class="badge badge-success">Running (Memory: 45MB)</span>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--color-text-muted);">نرخ اصابت کش (Hit Rate): ۹۴.۲٪ | سرعت پاسخگویی میانگین: ۱.۲ میلی‌ثانیه</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/mock_data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard_core.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSupportTicketsTable();
+    });
+
+    function renderSupportTicketsTable() {
+      const tbody = document.getElementById("support-tickets-tbody");
+      if (!tbody || typeof SAMPAD_DB === "undefined") return;
+
+      tbody.innerHTML = SAMPAD_DB.tickets.map(t => `
+        <tr>
+          <td><b>#${t.id}</b></td>
+          <td>${t.sender}</td>
+          <td><b>${t.subject}</b> <br><span style="font-size: 0.75rem; color: var(--color-text-muted);">تاریخ: ${t.date}</span></td>
+          <td><span class="badge badge-info">${t.dept}</span></td>
+          <td><span class="badge ${t.priority === 'فوری' ? 'badge-danger' : 'badge-warning'}">${t.priority}</span></td>
+          <td><span class="badge ${t.statusClass}">${t.status}</span></td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="replyToSupportTicketAction('${t.id}')">💬 پاسخ به تیکت</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function replyToSupportTicketAction(ticketId) {
+      const ticket = SAMPAD_DB.tickets.find(t => t.id === ticketId);
+      if (ticket) {
+        const reply = prompt(`ارسال پاسخ کارشناس فنی به تیکت #${ticketId} با موضوع "${ticket.subject}":`, "درخواست شما بررسی و مشکل فنی در سرور برطرف گردید.");
+        if (reply) {
+          ticket.status = "پاسخ داده شده";
+          ticket.statusClass = "badge-success";
+          showToast(`پاسخ شما به تیکت #${ticketId} ارسال شد و وضعیت تیکت به «پاسخ داده شده» تغییر کرد.`, "success");
+          renderSupportTicketsTable();
+        }
+      }
+    }
+  </script>
+</body>
+</html>

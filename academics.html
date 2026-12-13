@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بخش آموزشی و تقویم درسی | مدرسه ایرانیان سمپاد</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- هدر اصلی سایت -->
+  <header class="main-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo-area">
+        <div class="logo-icon">🌱</div>
+        <div class="logo-text">
+          <h1>مدرسه ایرانیان سمپاد</h1>
+          <span>سامانه جامع مدیریت آموزشی</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="about.html">درباره مدرسه</a>
+        <a href="academics.html" class="active">بخش آموزشی</a>
+        <a href="news.html">اخبار و رویدادها</a>
+        <a href="contact.html">ارتباط با ما</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle-btn" onclick="toggleTheme()" title="تغییر تم">🌙</button>
+        <a href="login.html" class="btn btn-primary">👤 ورود به پنل</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- بنر بالای صفحه -->
+  <section style="background: linear-gradient(135deg, var(--color-bg-hero), var(--color-bg-light)); padding: 4rem 0 5rem; text-align: center; border-bottom-left-radius: 50px; border-bottom-right-radius: 50px;">
+    <div class="container">
+      <h2 style="font-size: 3rem; color: var(--color-primary-dark); font-weight: 800; margin-bottom: 1rem;">بخش آموزشی و تقویم درسی سمپاد</h2>
+      <p style="font-size: 1.15rem; color: var(--color-text-main); max-width: 700px; margin: 0 auto;">دسترسی به برنامه‌های هفتگی عمومی، آیین‌نامه‌ها و قوانین آموزشی، تقویم امتحانات و منابع دریافت جزوات تحصیلی</p>
+    </div>
+  </section>
+
+  <!-- معرفی دوره‌ها -->
+  <section class="container" style="padding: 4rem 1.5rem;">
+    <div class="section-header" style="margin-top: 0;">
+      <h3>ساختار دوره‌های تحصیلی در سمپاد</h3>
+      <p>برنامه‌ریزی دقیق آموزشی متناسب با هر گروه سنی و نیازهای آینده</p>
+    </div>
+    <div class="programs-grid" style="margin-bottom: 3rem;">
+      <div class="program-card">
+        <div>
+          <div class="program-header">
+            <div class="program-icon">🚀</div>
+            <h4>دوره اول ابتدایی (پایه‌های ۱ تا ۳)</h4>
+          </div>
+          <p>یادگیری مبتنی بر بازی و کاوش، تقویت حس مسئولیت‌پذیری، پرورش خلاقیت و مهارت‌های ارتباطی کلامی.</p>
+        </div>
+        <span class="badge badge-success">۳ پایه تحصیلی</span>
+      </div>
+
+      <div class="program-card">
+        <div>
+          <div class="program-header">
+            <div class="program-icon">✏️</div>
+            <h4>دوره دوم ابتدایی (پایه‌های ۴ تا ۶)</h4>
+          </div>
+          <p>آشنایی با متدولوژی‌های حل مسئله، نگارش خلاق، پروژه‌های علمی گروهی و آزمایشگاه علوم پایه.</p>
+        </div>
+        <span class="badge badge-info">۳ پایه تحصیلی</span>
+      </div>
+
+      <div class="program-card">
+        <div>
+          <div class="program-header">
+            <div class="program-icon">📘</div>
+            <h4>دوره اول متوسطه (پایه‌های ۷ تا ۹)</h4>
+          </div>
+          <p>کشف استعدادها، آشنایی با رشته‌های تخصصی، هدایت تحصیلی دقیق و کارگاه‌های رباتیک و کامپیوتر.</p>
+        </div>
+        <span class="badge badge-warning">۳ پایه تحصیلی</span>
+      </div>
+
+      <div class="program-card">
+        <div>
+          <div class="program-header">
+            <div class="program-icon">🌿</div>
+            <h4>دبیرستان و المپیاد (پایه‌های ۱۰ تا ۱۲)</h4>
+          </div>
+          <p>آموزش پیشرفته تخصصی (ریاضی، تجربی، انسانی)، کلاس‌های ویژه المپیاد، مشاوره کنکور و رزومه جهانی.</p>
+        </div>
+        <span class="badge badge-purple">۳ رشته تخصصی</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- برنامه هفتگی عمومی -->
+  <section class="container" style="padding: 2rem 1.5rem 4rem;">
+    <div class="table-wrapper">
+      <div class="table-title-bar">
+        <div>
+          <h4>برنامه زمان‌بندی عمومی زنگ‌های کلاسی و استراحت (سال تحصیلی ۱۴۰۳-۱۴۰۴)</h4>
+          <span style="font-size: 0.85rem; color: var(--color-text-muted);">قابل اجرا برای تمامی پایه‌های دوره اول و دوم متوسطه</span>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="showToast('فایل تقویم آموزشی PDF دانلود شد.', 'success')">📥 دانلود تقویم رسمی (PDF)</button>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>زنگ درسی</th>
+            <th>ساعت شروع</th>
+            <th>ساعت پایان</th>
+            <th>مدت زمان</th>
+            <th>توضیحات و نوع فعالیت</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b style="color: var(--color-primary-dark);">زنگ اول</b></td>
+            <td>۰۷:۴۵</td>
+            <td>۰۹:۱۵</td>
+            <td>۹۰ دقیقه</td>
+            <td>تدریس دروس تخصصی (ریاضی، فیزیک، شیمی، زیست)</td>
+          </tr>
+          <tr style="background: rgba(245, 226, 158, 0.15);">
+            <td><b>زنگ استراحت اول</b></td>
+            <td>۰۹:۱۵</td>
+            <td>۰۹:۳۰</td>
+            <td>۱۵ دقیقه</td>
+            <td>استراحت، پذیرایی میان‌وعده سالم و هوای آزاد</td>
+          </tr>
+          <tr>
+            <td><b style="color: var(--color-primary-dark);">زنگ دوم</b></td>
+            <td>۰۹:۳۰</td>
+            <td>۱۱:۰۰</td>
+            <td>۹۰ دقیقه</td>
+            <td>تدریس دروس عمومی و تخصصی دوم + آزمایشگاه</td>
+          </tr>
+          <tr style="background: rgba(245, 226, 158, 0.15);">
+            <td><b>زنگ استراحت دوم و نماز</b></td>
+            <td>۱۱:۰۰</td>
+            <td>۱۱:۳۰</td>
+            <td>۳۰ دقیقه</td>
+            <td>اقامه نماز جماعت، استراحت و ورزش صبحگاهی</td>
+          </tr>
+          <tr>
+            <td><b style="color: var(--color-primary-dark);">زنگ سوم</b></td>
+            <td>۱۱:۳۰</td>
+            <td>۱۳:۰۰</td>
+            <td>۹۰ دقیقه</td>
+            <td>کارگاه کامپیوتر، رباتیک، زبان خارجی و پژوهش‌های گروهی</td>
+          </tr>
+          <tr>
+            <td><b style="color: var(--color-primary-dark);">زنگ چهارم (اختیاری/المپیاد)</b></td>
+            <td>۱۳:۳۰</td>
+            <td>۱۵:۰۰</td>
+            <td>۹۰ دقیقه</td>
+            <td>کلاس‌های آمادگی المپیاد، حل تمرین تکمیلی و کلاس‌های فوق‌برنامه</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- قوانین و آیین‌نامه‌ها -->
+  <section class="container" style="padding: 1rem 1.5rem 5rem;">
+    <div class="section-header">
+      <h3>قوانین و آیین‌نامه‌های انضباطی و آموزشی</h3>
+      <p>رعایت این اصول ضامن حفظ محیطی آرام، پویا و علمی برای تمام دانش‌آموزان است</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+      <div class="glass-panel" style="padding: 2rem;">
+        <h4 style="font-size: 1.25rem; color: var(--color-primary-dark); margin-bottom: 1rem; font-weight: 800;">📍 حضور و غیاب و تاخیر</h4>
+        <ul style="color: var(--color-text-main); line-height: 2; list-style: disc; padding-right: 1.5rem;">
+          <li>حضور دانش‌آموزان رأس ساعت ۰۷:۳۰ صبح در مدرسه الزامی است.</li>
+          <li>هرگونه تاخیر بیش از ۱۵ دقیقه در سامانه به‌صورت خودکار ثبت می‌گردد.</li>
+          <li>غیبت موجه تنها با ارائه گواهی معتبر پزشکی یا اطلاع قبلی اولیا پذیرفته است.</li>
+        </ul>
+      </div>
+
+      <div class="glass-panel" style="padding: 2rem;">
+        <h4 style="font-size: 1.25rem; color: var(--color-primary-dark); margin-bottom: 1rem; font-weight: 800;">📑 امتحانات و ارزشیابی مستمر</h4>
+        <ul style="color: var(--color-text-main); line-height: 2; list-style: disc; padding-right: 1.5rem;">
+          <li>ارزشیابی در سمپاد به‌صورت مستمر (کلاسی، آزمونک، پروژه و پایان‌ترم) است.</li>
+          <li>تمام نمرات ثبت‌شده توسط اساتید، نیازمند تایید نهایی معاونت آموزشی است.</li>
+          <li>کارنامه و نمودار رشد تحصیلی به‌صورت آنلاین در داشبورد دانش‌آموز و والدین قرار می‌گیرد.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- فوتر -->
+  <footer class="main-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="logo-area" style="margin-bottom: 1.5rem;">
+          <div class="logo-icon" style="background: #fff; color: var(--color-primary-dark);">🌱</div>
+          <div class="logo-text">
+            <h1 style="color: #fff;">مدرسه ایرانیان سمپاد</h1>
+            <span style="color: rgba(255,255,255,0.7);">پرورش ذهن، ساختن آینده</span>
+          </div>
+        </div>
+        <p>مدرسه ایرانیان سمپاد با هدف تربیت نسلی متفکر، خلاق و مسئول در مسیر تعالی و پیشرفت آموزشی کشور گام برمی‌دارد.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>دسترسی سریع</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">صفحه اصلی</a></li>
+          <li><a href="about.html">درباره مدرسه</a></li>
+          <li><a href="academics.html">برنامه‌های آموزشی</a></li>
+          <li><a href="news.html">اخبار و رویدادها</a></li>
+          <li><a href="login.html">ورود به پنل کاربری</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>بخش‌های تحصیلی</h4>
+        <ul class="footer-links">
+          <li><a href="academics.html">دوره اول ابتدایی</a></li>
+          <li><a href="academics.html">دوره دوم ابتدایی</a></li>
+          <li><a href="academics.html">دوره اول متوسطه</a></li>
+          <li><a href="academics.html">دوره دوم متوسطه</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>اطلاعات تماس</h4>
+        <ul class="footer-contact">
+          <li><span>📞</span> <span>تلفن: ۰۲۱-۱۲۳۴۵۶۷۸</span></li>
+          <li><span>📧</span> <span>ایمیل: info@sampadschool.ir</span></li>
+          <li><span>📍</span> <span>آدرس: تهران، بلوار فردوس، خیابان سمپاد، پلاک ۱۲</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© تمامی حقوق مادی و معنوی این وب‌سایت محفوظ است برای مدرسه ایرانیان سمپاد.</p>
+    </div>
+  </footer>
+
+  <script src="js/mock_data.js"></script>
+  <script src="js/public.js"></script>
+</body>
+</html>

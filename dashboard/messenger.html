@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پیام‌رسان داخلی سمپاد | گفتگو و چت آنلاین</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/messenger.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    
+    <!-- سایدبار ثابت -->
+    <aside class="sidebar">
+      <a href="../index.html" class="sidebar-header">
+        <div style="width: 42px; height: 42px; background: linear-gradient(135deg, var(--color-link), var(--color-primary-dark)); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.4rem; font-weight: 800;">🌱</div>
+        <div>
+          <h4 style="font-size: 1.15rem; color: var(--color-primary-dark); font-weight: 800;">سامانه سمپاد</h4>
+          <span style="font-size: 0.75rem; color: var(--color-text-muted);">پیام‌رسان چندکاناله</span>
+        </div>
+      </a>
+
+      <div class="sidebar-menu">
+        <div class="menu-section-label">دسترسی سریع به پنل‌ها</div>
+        <ul class="sidebar-nav">
+          <li><a href="javascript:history.back()" class="sidebar-link"><span class="icon">⬅️</span> <span>بازگشت به صفحه قبل</span></a></li>
+          <li><a href="student.html" class="sidebar-link"><span class="icon">🎓</span> <span>داشبورد دانش‌آموز</span></a></li>
+          <li><a href="teacher.html" class="sidebar-link"><span class="icon">👨‍🏫</span> <span>داشبورد اساتید</span></a></li>
+          <li><a href="vice_principal.html" class="sidebar-link"><span class="icon">👩‍🏫</span> <span>داشبورد معاونت</span></a></li>
+          <li><a href="admin.html" class="sidebar-link"><span class="icon">👨‍💼</span> <span>داشبورد مدیر کل</span></a></li>
+          <li><a href="messenger.html" class="sidebar-link active"><span class="icon">💬</span> <span>پیام‌رسان داخلی سمپاد</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-widget">
+          <div class="user-avatar dash-user-avatar">👦</div>
+          <div class="user-info">
+            <h5 class="dash-user-name">علی رضایی</h5>
+            <span class="dash-user-role">دانش‌آموز - پایه دهم</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- محتوای اصلی -->
+    <main class="dashboard-main">
+      
+      <nav class="top-navbar">
+        <div class="top-title">
+          <h3>پیام‌رسان داخلی و سامانه گفتگوی مدرسه ایرانیان سمپاد</h3>
+          <span>ارتباط مستقیم و امن بین اساتید، معاونت، دانش‌آموزان و اولیا بدون نیاز به پیام‌رسان‌های خارجی</span>
+        </div>
+
+        <!-- تست سریع نقش‌ها -->
+        <div class="role-test-box">
+          <label>🔄 سوئیچ نقش:</label>
+          <select id="dashboard-role-select">
+            <option value="ADMIN">👨‍💼 مدیر کل مدرسه</option>
+            <option value="VICE_PRINCIPAL">👩‍🏫 معاونت آموزشی</option>
+            <option value="TEACHER">👨‍🏫 دبیر و استاد</option>
+            <option value="STUDENT" selected>👦 دانش‌آموز (علی رضایی)</option>
+            <option value="PARENT">👨‍👧‍👦 اولیای دانش‌آموز</option>
+            <option value="SUPPORT">👩‍💻 پشتیبان و آی‌تی</option>
+          </select>
+        </div>
+
+        <div class="top-tools">
+          <button class="tool-btn" onclick="showNotificationsModal()" title="اعلان‌ها">🔔<span class="badge-dot"></span></button>
+          <button class="tool-btn theme-toggle-btn" onclick="toggleTheme()" title="تغییر تم">🌙</button>
+          <button class="btn btn-outline btn-sm" onclick="AUTH_SYSTEM.logout()">❌ خروج</button>
+        </div>
+      </nav>
+
+      <div class="dashboard-content-area" style="padding: 1.5rem 2.5rem;">
+        
+        <div class="chat-container">
+          <!-- سایدبار مخاطبین چت -->
+          <div class="chat-sidebar">
+            <div class="chat-search-box">
+              <input type="text" class="form-control" placeholder="🔍 جستجوی نام استاد، همکار یا دانش‌آموز..." style="padding: 0.6rem 1rem; font-size: 0.88rem;">
+            </div>
+            <div class="chat-contacts-list" id="messenger-contacts-box">
+              <!-- توسط messenger_ctrl.js بارگذاری می‌شود -->
+            </div>
+          </div>
+
+          <!-- ناحیه اصلی مکالمه -->
+          <div class="chat-box">
+            <div class="chat-header">
+              <div style="display: flex; align-items: center; gap: 0.85rem;">
+                <div class="user-avatar" id="active-chat-avatar-display" style="width: 44px; height: 44px; font-size: 1.3rem;">👨‍🏫</div>
+                <div>
+                  <h5 id="active-chat-user-name" style="color: var(--color-primary-dark); font-size: 1.05rem; font-weight: 800;">استاد رضا محمدی</h5>
+                  <span id="active-chat-user-role" style="font-size: 0.78rem; color: var(--color-success); font-weight: 600;">● آنلاین در سامانه سمپاد | دبیر فیزیک و ریاضی</span>
+                </div>
+              </div>
+              <div style="display: flex; gap: 0.5rem;">
+                <button class="btn btn-outline btn-sm" onclick="showToast('ارتباط صوتی و تصویری درون‌مدرسه‌ای در فاز بعدی فعال می‌شود.', 'info')">📞 تماس صوتی</button>
+                <button class="btn btn-secondary btn-sm" onclick="showToast('ارسال فایل‌های ضمیمه تا حجم ۵۰ مگابایت امکان‌پذیر است.', 'info')">📎 ارسال فایل</button>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="messenger-chat-history">
+              <div class="message-bubble msg-received">
+                سلام علی جان، نمره آزمون میان‌ترم فیزیک شما عالی بود. برای مسابقات کشوری خوارزمی حتماً ثبت‌نام کن.
+                <span class="msg-time">امروز ۱۰:۳۰ صبح</span>
+              </div>
+              <div class="message-bubble msg-sent">
+                سلام استاد، خیلی ممنونم از تدریس فوق‌العاده و حمایت‌های بی‌دریغ شما! 🙏 حتماً تمرینات سری ۴ را تا فردا آپلود می‌کنم.
+                <span class="msg-time">امروز ۱۰:۳۲ صبح</span>
+              </div>
+              <div class="message-bubble msg-received">
+                آفرین پسرم. اگر در حل مسائل دینامیک سوالی داشتی، همینجا برایم بفرست تا بررسی کنم.
+                <span class="msg-time">امروز ۱۰:۳۵ صبح</span>
+              </div>
+            </div>
+
+            <form class="chat-input-bar" id="messenger-send-form">
+              <input type="text" id="messenger-msg-input" class="form-control" placeholder="پیام خود را تایپ کنید..." required style="flex: 1; padding: 0.8rem 1.2rem;">
+              <button type="submit" class="btn btn-primary" style="padding: 0 2rem;">ارسال پیام 📤</button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/mock_data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard_core.js"></script>
+  <script src="../js/messenger_ctrl.js"></script>
+</body>
+</html>

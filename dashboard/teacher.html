@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد اساتید و دبیران | مدرسه ایرانیان سمپاد</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    
+    <!-- سایدبار ثابت -->
+    <aside class="sidebar">
+      <a href="../index.html" class="sidebar-header">
+        <div style="width: 42px; height: 42px; background: linear-gradient(135deg, var(--color-link), var(--color-primary-dark)); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.4rem; font-weight: 800;">🌱</div>
+        <div>
+          <h4 style="font-size: 1.15rem; color: var(--color-primary-dark); font-weight: 800;">سامانه سمپاد</h4>
+          <span style="font-size: 0.75rem; color: var(--color-text-muted);">پنل اساتید و دبیران</span>
+        </div>
+      </a>
+
+      <div class="sidebar-menu">
+        <div class="menu-section-label">منوی آموزشی اساتید</div>
+        <ul class="sidebar-nav">
+          <li><a href="teacher.html" class="sidebar-link active"><span class="icon">👨‍🏫</span> <span>کلاس‌های تدریس من</span></a></li>
+          <li><a href="teacher.html#grade-submission-section" class="sidebar-link"><span class="icon">✏️</span> <span>ثبت نمره و ارزشیابی مستمر</span></a></li>
+          <li><a href="teacher.html#classes-list-section" class="sidebar-link"><span class="icon">📋</span> <span>حضور و غیاب کلاسی</span></a></li>
+          <li><a href="teacher.html#assignments-section" class="sidebar-link"><span class="icon">📚</span> <span>مدیریت تکالیف و پروژه‌ها</span></a></li>
+          <li><a href="messenger.html" class="sidebar-link"><span class="icon">💬</span> <span>پیام‌رسان داخلی سمپاد</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-profile-widget">
+          <div class="user-avatar dash-user-avatar">👨‍🏫</div>
+          <div class="user-info">
+            <h5 class="dash-user-name">استاد رضا محمدی</h5>
+            <span class="dash-user-role">دبیر ریاضی و فیزیک</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- محتوای اصلی -->
+    <main class="dashboard-main">
+      
+      <nav class="top-navbar">
+        <div class="top-title">
+          <h3>میز کار آموزشی و تدریس اساتید</h3>
+          <span>مدیریت کلاس‌ها، ارزشیابی مستمر، ثبت نمرات و ارتباط با دانش‌آموزان</span>
+        </div>
+
+        <!-- تست سریع نقش‌ها -->
+        <div class="role-test-box">
+          <label>🔄 سوئیچ نقش:</label>
+          <select id="dashboard-role-select">
+            <option value="ADMIN">👨‍💼 مدیر کل مدرسه</option>
+            <option value="VICE_PRINCIPAL">👩‍🏫 معاونت آموزشی</option>
+            <option value="TEACHER" selected>👨‍🏫 دبیر و استاد</option>
+            <option value="STUDENT">👦 دانش‌آموز (علی رضایی)</option>
+            <option value="PARENT">👨‍👧‍👦 اولیای دانش‌آموز</option>
+            <option value="SUPPORT">👩‍💻 پشتیبان و آی‌تی</option>
+          </select>
+        </div>
+
+        <div class="top-tools">
+          <button class="tool-btn" onclick="showNotificationsModal()" title="اعلان‌ها">🔔<span class="badge-dot"></span></button>
+          <button class="tool-btn theme-toggle-btn" onclick="toggleTheme()" title="تغییر تم">🌙</button>
+          <button class="btn btn-outline btn-sm" onclick="AUTH_SYSTEM.logout()">❌ خروج</button>
+        </div>
+      </nav>
+
+      <div class="dashboard-content-area">
+        <div class="role-badge-display">پروفایل فعال: دبیر المپیاد و دروس تخصصی (استاد رضا محمدی)</div>
+
+        <!-- کارت‌های آماری -->
+        <div class="dash-stats-grid">
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>کلاس‌های تخصیص‌یافته به من</h4>
+              <h2>۴ کلاس فعال</h2>
+            </div>
+            <div class="dash-stat-icon">👨‍🏫</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>دانش‌آموزان تحت تعلیم</h4>
+              <h2>۱۲۴ نفر</h2>
+            </div>
+            <div class="dash-stat-icon">👨‍🎓</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>تکالیف فعال و در جریان</h4>
+              <h2>۳ سری تکلیف</h2>
+            </div>
+            <div class="dash-stat-icon">📚</div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-info">
+              <h4>نمرات ثبت‌شده این هفته</h4>
+              <h2 style="color: var(--color-success);">۱۸ مورد</h2>
+            </div>
+            <div class="dash-stat-icon">✏️</div>
+          </div>
+        </div>
+
+        <!-- کلاس‌های من -->
+        <div class="table-wrapper" id="classes-list-section">
+          <div class="table-title-bar">
+            <h4>کلاس‌های تدریس من در سال تحصیلی ۱۴۰۳-۱۴۰۴</h4>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;" id="teacher-classes-grid">
+            <!-- توسط teacher_ctrl.js بارگذاری می‌شود -->
+          </div>
+        </div>
+
+        <!-- فرم ثبت نمره جدید -->
+        <div class="table-wrapper" id="grade-submission-section">
+          <div class="table-title-bar">
+            <div>
+              <h4>ثبت نمره و ارزشیابی مستمر برای دانش‌آموزان (Continuous Assessment Form)</h4>
+              <span style="font-size: 0.85rem; color: var(--color-text-muted);">نمرات ثبت‌شده بلافاصله در صف بررسی و تایید معاونت تحصیلی قرار می‌گیرند</span>
+            </div>
+            <span class="badge badge-info">ارسال آنلاین به کارتابل معاونت</span>
+          </div>
+
+          <form id="teacher-add-grade-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; align-items: end; background: var(--color-bg-light); padding: 1.5rem; border-radius: var(--radius-md); border: 1px dashed rgba(131,204,210,0.6); margin-bottom: 2.5rem;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label">نام دانش‌آموز:</label>
+              <select id="new-grade-student" class="form-control" required>
+                <option value="علی رضایی">علی رضایی (کلاس ۱۰۱)</option>
+                <option value="امیرحسین کریمی">امیرحسین کریمی (کلاس ۱۰۱)</option>
+                <option value="محمدجواد احمدی">محمدجواد احمدی (کلاس ۱۰۲)</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label">ماده درسی و سرفصل:</label>
+              <select id="new-grade-course" class="form-control" required>
+                <option value="ریاضیات گسسته و جبر ۱">ریاضیات گسسته و جبر ۱</option>
+                <option value="فیزیک ۱ و آزمایشگاه">فیزیک ۱ و آزمایشگاه</option>
+                <option value="هندسه تحلیلی">هندسه تحلیلی</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label">نوع ارزشیابی یا آزمون:</label>
+              <select id="new-grade-type" class="form-control" required>
+                <option value="کلاسی">کلاسی / مستمر</option>
+                <option value="میان‌ترم">آزمون میان‌ترم</option>
+                <option value="پایان‌ترم">آزمون پایان‌ترم</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label">نمره (از ۲۰):</label>
+              <input type="number" id="new-grade-score" class="form-control" step="0.25" min="0" max="20" placeholder="مثلاً: ۱۹.۵" required>
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn-primary" style="width: 100%; height: 48px;">+ ثبت و ارسال به معاونت</button>
+            </div>
+          </form>
+
+          <h4 style="font-size: 1.15rem; color: var(--color-primary-dark); margin-bottom: 1rem; font-weight: 800;">آخرین نمرات ثبت‌شده توسط شما در سامانه:</h4>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>نام دانش‌آموز</th>
+                <th>درس مربوطه</th>
+                <th>نمره ثبت‌شده</th>
+                <th>نوع آزمون</th>
+                <th>تاریخ ثبت</th>
+                <th>وضعیت تایید معاونت</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-grades-tbody">
+              <!-- توسط teacher_ctrl.js بارگذاری می‌شود -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/mock_data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard_core.js"></script>
+  <script src="../js/teacher_ctrl.js"></script>
+</body>
+</html>

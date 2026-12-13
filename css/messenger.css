@@ -1,0 +1,179 @@
+/* ==========================================================================
+   مدرسه ایرانیان سمپاد - استایل سیستم پیام‌رسان داخلی (Internal Messenger)
+   ========================================================================== */
+
+.chat-container {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(131, 204, 210, 0.25);
+  height: 650px;
+  overflow: hidden;
+}
+[data-theme="dark"] .chat-container {
+  background: #112933;
+}
+
+.chat-sidebar {
+  border-left: 1px solid rgba(131, 204, 210, 0.2);
+  display: flex;
+  flex-direction: column;
+  background: rgba(131, 204, 210, 0.03);
+}
+
+.chat-search-box {
+  padding: 1.25rem;
+  border-bottom: 1px solid rgba(131, 204, 210, 0.2);
+}
+
+.chat-contacts-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.contact-item {
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(131, 204, 210, 0.12);
+  transition: all var(--transition-fast);
+}
+.contact-item:hover, .contact-item.active {
+  background: var(--color-btn-secondary);
+}
+[data-theme="dark"] .contact-item:hover, [data-theme="dark"] .contact-item.active {
+  background: #1a3d4b;
+}
+
+.contact-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-bg-card-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  position: relative;
+}
+.contact-avatar::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  background: var(--color-success);
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+.contact-meta {
+  flex: 1;
+  overflow: hidden;
+}
+.contact-meta h5 {
+  font-size: 0.95rem;
+  color: var(--color-primary-dark);
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+  display: flex;
+  justify-content: space-between;
+}
+.contact-meta h5 span {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+.contact-meta p {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Chat Box Area */
+.chat-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  padding: 1.1rem 1.75rem;
+  border-bottom: 1px solid rgba(131, 204, 210, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.8);
+}
+[data-theme="dark"] .chat-header {
+  background: rgba(17, 41, 51, 0.8);
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 1.75rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  background: rgba(131, 204, 210, 0.04);
+}
+
+.message-bubble {
+  max-width: 65%;
+  padding: 1rem 1.35rem;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  position: relative;
+  box-shadow: var(--shadow-xs);
+}
+
+.msg-received {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid rgba(131, 204, 210, 0.35);
+  border-bottom-right-radius: 4px;
+  color: var(--color-text-main);
+}
+[data-theme="dark"] .msg-received {
+  background: #153340;
+}
+
+.msg-sent {
+  align-self: flex-end;
+  background: var(--color-primary-dark);
+  color: #fff;
+  border-bottom-left-radius: 4px;
+}
+
+.msg-time {
+  display: block;
+  font-size: 0.72rem;
+  margin-top: 6px;
+  text-align: left;
+}
+.msg-received .msg-time { color: var(--color-text-muted); }
+.msg-sent .msg-time { color: rgba(255, 255, 255, 0.75); }
+
+.chat-input-bar {
+  padding: 1.25rem 1.75rem;
+  border-top: 1px solid rgba(131, 204, 210, 0.2);
+  display: flex;
+  gap: 1rem;
+  background: #fff;
+}
+[data-theme="dark"] .chat-input-bar {
+  background: #112933;
+}
+
+@media (max-width: 768px) {
+  .chat-container { grid-template-columns: 1fr; }
+  .chat-sidebar { display: none; }
+}

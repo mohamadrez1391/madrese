@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>درباره ما | مدرسه ایرانیان سمپاد</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- هدر اصلی سایت -->
+  <header class="main-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo-area">
+        <div class="logo-icon">🌱</div>
+        <div class="logo-text">
+          <h1>مدرسه ایرانیان سمپاد</h1>
+          <span>سامانه جامع مدیریت آموزشی</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="about.html" class="active">درباره مدرسه</a>
+        <a href="academics.html">بخش آموزشی</a>
+        <a href="news.html">اخبار و رویدادها</a>
+        <a href="contact.html">ارتباط با ما</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle-btn" onclick="toggleTheme()" title="تغییر تم">🌙</button>
+        <a href="login.html" class="btn btn-primary">👤 ورود به پنل</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- بنر بالای صفحه -->
+  <section style="background: linear-gradient(135deg, var(--color-bg-hero), var(--color-bg-light)); padding: 4rem 0 5rem; text-align: center; border-bottom-left-radius: 50px; border-bottom-right-radius: 50px;">
+    <div class="container">
+      <h2 style="font-size: 3rem; color: var(--color-primary-dark); font-weight: 800; margin-bottom: 1rem;">درباره مدرسه ایرانیان سمپاد</h2>
+      <p style="font-size: 1.15rem; color: var(--color-text-main); max-width: 700px; margin: 0 auto;">آشنایی با تاریخچه درخشان، اهداف متعالی، تیم مدیریت مجرب و کادر آموزشی دبیرستان‌های استعدادهای درخشان سمپاد</p>
+    </div>
+  </section>
+
+  <!-- تاریخچه و اهداف -->
+  <section class="container" style="padding: 4rem 1.5rem;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem; align-items: center;">
+      <div>
+        <h3 style="font-size: 2.2rem; color: var(--color-primary-dark); font-weight: 800; margin-bottom: 1.5rem;">بیش از یک ربع قرن افتخار و تعالی آموزشی</h3>
+        <p style="color: var(--color-text-main); line-height: 1.9; margin-bottom: 1.5rem; font-size: 1.05rem;">
+          مدرسه ایرانیان سمپاد با هدف شناسایی، هدایت و شکوفایی نخبگان و استعدادهای برتر کشور تاسیس گردید. از بدو شروع فعالیت، تمرکز اصلی ما ایجاد فضایی امن، روان‌شناختی، صمیمی و در عین حال کاملاً علمی و چالش‌برانگیز بوده است.
+        </p>
+        <p style="color: var(--color-text-muted); line-height: 1.9; margin-bottom: 2rem;">
+          فارغ‌التحصیلان این مدرسه امروز در کسوت کارآفرینان، اساتید دانشگاه‌های طراز اول جهان، پزشکان و مهندسان برجسته، نقش مهمی در پیشرفت علم و فناوری ایفا می‌کنند.
+        </p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <div class="badge badge-success" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">🏆 رتبه ۱ مسابقات کشوری خوارزمی</div>
+          <div class="badge badge-info" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">🌟 بیش از ۱۵۰ مدال المپیاد کشوری</div>
+        </div>
+      </div>
+      <div style="border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-xl); border: 6px solid #fff;">
+        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80" alt="محیط علمی مدرسه" style="width: 100%; display: block;">
+      </div>
+    </div>
+  </section>
+
+  <!-- ارزش‌ها و اصول -->
+  <section class="container" style="padding: 2rem 1.5rem 5rem;">
+    <div class="section-header">
+      <h3>ارزش‌های بنیادین ما</h3>
+      <p>چهار ستون اصلی که سیستم تربیتی و آموزشی سمپاد بر آن استوار است</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" style="border-top: 5px solid var(--color-success);">
+        <div class="feature-icon">🔍</div>
+        <h4>تفکر انتقادی و پژوهش</h4>
+        <p>تشویق حس پرسشگری، تحلیل علمی پدیده‌ها و دوری از حفظ‌محوری صِرف</p>
+      </div>
+      <div class="feature-card" style="border-top: 5px solid var(--color-link);">
+        <div class="feature-icon">🤝</div>
+        <h4>کار تیمی و مسئولیت‌پذیری</h4>
+        <p>آموزش رهبری، همکاری گروهی در پروژه‌ها و احساس مسئولیت نسبت به جامعه</p>
+      </div>
+      <div class="feature-card" style="border-top: 5px solid var(--color-btn-primary);">
+        <div class="feature-icon">🌱</div>
+        <h4>رشد همه‌جانبه شخصیت</h4>
+        <p>اهمیت به سلامت روان، هوش هیجانی، ورزش، هنر و مهارت‌های کلامی</p>
+      </div>
+      <div class="feature-card" style="border-top: 5px solid var(--color-alert-pink);">
+        <div class="feature-icon">🚀</div>
+        <h4>نوآوری و خلاقیت</h4>
+        <p>بهره‌گیری از فناوری‌های نوین مانند هوش مصنوعی، آزمایشگاه‌های پیشرفته و کدنویسی</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- تیم مدیریت و کادر آموزشی -->
+  <section class="container" style="padding: 2rem 1.5rem 5rem;">
+    <div class="section-header">
+      <h3>تیم مدیریت و اساتید برجسته</h3>
+      <p>کادر آموزشی مجرب با سوابق درخشان در دانشگاه‌های برتر و المپیادهای کشوری</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem;">
+      <div class="feature-card" style="text-align: center;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">👨‍💼</div>
+        <h4 style="font-size: 1.3rem; color: var(--color-primary-dark);">مهندس علیرضا سمپادی</h4>
+        <span class="badge badge-info" style="margin-bottom: 1rem;">مدیر کل مدرسه</span>
+        <p style="color: var(--color-text-muted);">فارغ‌التحصیل مهندسی برق دانشگاه صنعتی شریف، با ۲۲ سال سابقه مدیریت مراکز استعدادهای درخشان</p>
+      </div>
+
+      <div class="feature-card" style="text-align: center;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">👩‍🏫</div>
+        <h4 style="font-size: 1.3rem; color: var(--color-primary-dark);">دکتر زهرا محبی</h4>
+        <span class="badge badge-success" style="margin-bottom: 1rem;">معاونت آموزشی و پژوهشی</span>
+        <p style="color: var(--color-text-muted);">دکترای روان‌شناسی تربیتی دانشگاه تهران، طراح سیستم ارزشیابی مستمر و برنامه‌ریزی درسی</p>
+      </div>
+
+      <div class="feature-card" style="text-align: center;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">👨‍🏫</div>
+        <h4 style="font-size: 1.3rem; color: var(--color-primary-dark);">استاد رضا محمدی</h4>
+        <span class="badge badge-warning" style="margin-bottom: 1rem;">سرپرست دپارتمان فیزیک و ریاضی</span>
+        <p style="color: var(--color-text-muted);">دارنده مدال طلای المپیاد فیزیک سال ۱۳۸۴، مؤلف ۶ جلد کتاب تخصصی آمادگی المپیاد و کنکور</p>
+      </div>
+
+      <div class="feature-card" style="text-align: center;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">👩‍🔬</div>
+        <h4 style="font-size: 1.3rem; color: var(--color-primary-dark);">دکتر مریم اکبری</h4>
+        <span class="badge badge-purple" style="margin-bottom: 1rem;">سرپرست دپارتمان شیمی و آزمایشگاه</span>
+        <p style="color: var(--color-text-muted);">دکترای شیمی آلی، پژوهشگر برتر کشوری و سرپرست تیم المپیاد شیمی دبیرستان سمپاد</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- فوتر -->
+  <footer class="main-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="logo-area" style="margin-bottom: 1.5rem;">
+          <div class="logo-icon" style="background: #fff; color: var(--color-primary-dark);">🌱</div>
+          <div class="logo-text">
+            <h1 style="color: #fff;">مدرسه ایرانیان سمپاد</h1>
+            <span style="color: rgba(255,255,255,0.7);">پرورش ذهن، ساختن آینده</span>
+          </div>
+        </div>
+        <p>مدرسه ایرانیان سمپاد با هدف تربیت نسلی متفکر، خلاق و مسئول در مسیر تعالی و پیشرفت آموزشی کشور گام برمی‌دارد.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>دسترسی سریع</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">صفحه اصلی</a></li>
+          <li><a href="about.html">درباره مدرسه</a></li>
+          <li><a href="academics.html">برنامه‌های آموزشی</a></li>
+          <li><a href="news.html">اخبار و رویدادها</a></li>
+          <li><a href="login.html">ورود به پنل کاربری</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>بخش‌های تحصیلی</h4>
+        <ul class="footer-links">
+          <li><a href="academics.html">دوره اول ابتدایی</a></li>
+          <li><a href="academics.html">دوره دوم ابتدایی</a></li>
+          <li><a href="academics.html">دوره اول متوسطه</a></li>
+          <li><a href="academics.html">دوره دوم متوسطه</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>اطلاعات تماس</h4>
+        <ul class="footer-contact">
+          <li><span>📞</span> <span>تلفن: ۰۲۱-۱۲۳۴۵۶۷۸</span></li>
+          <li><span>📧</span> <span>ایمیل: info@sampadschool.ir</span></li>
+          <li><span>📍</span> <span>آدرس: تهران، بلوار فردوس، خیابان سمپاد، پلاک ۱۲</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© تمامی حقوق مادی و معنوی این وب‌سایت محفوظ است برای مدرسه ایرانیان سمپاد.</p>
+    </div>
+  </footer>
+
+  <script src="js/mock_data.js"></script>
+  <script src="js/public.js"></script>
+</body>
+</html>
